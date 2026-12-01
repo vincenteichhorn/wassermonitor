@@ -23,3 +23,18 @@ Für die Einrichtung werden ein USB-Netzteil und ein Smartphone oder Computer mi
 9. Die Änderungen werden mit „Speichern“ übernommen. Der Monitor zeigt sie sofort an.
 
 Die Einstellungen bleiben auch nach einem Stromausfall erhalten. „Auf Standard zurücksetzen“ stellt die Werkseinstellung der Seiten und Grenzen wieder her. Für ein anderes WLAN wird in der Web-App „WLAN vergessen und Setup starten“ gedrückt und die Einrichtung ab Schritt 2 wiederholt.
+
+## Letzte Möglichkeit: Firmware neu aufspielen
+
+Verhält sich der Monitor dauerhaft falsch und helfen weder ein Neustart (Netzteil kurz trennen) noch „Auf Standard zurücksetzen“ oder „WLAN vergessen und Setup starten“, wird die Firmware neu aufgespielt. Dafür werden ein Computer mit Internet und ein USB-Datenkabel benötigt. Der Quellcode liegt auf GitHub: https://github.com/vincenteichhorn/wassermonitor
+
+1. Auf dem Computer werden einmalig `git` und `arduino-cli` installiert und die Schritte unter „Setup“ in der README des Repositorys ausgeführt.
+2. Das Repository wird geklont: `git clone https://github.com/vincenteichhorn/wassermonitor.git`
+3. Der Monitor wird per USB an den Computer angeschlossen. `arduino-cli board list` zeigt den Anschluss, zum Beispiel `/dev/ttyACM0` unter Linux oder `COM3` unter Windows.
+4. Im Ordner `wassermonitor` wird die Firmware gebaut und aufgespielt: `arduino-cli compile --upload -p <Anschluss> .`
+
+Einstellungen und WLAN bleiben dabei erhalten. Liegt der Fehler in den gespeicherten Daten, wird zusätzlich der gesamte Speicher gelöscht:
+
+`arduino-cli compile --upload -p <Anschluss> --fqbn esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB,EraseFlash=all .`
+
+Danach startet der Monitor wie neu mit der WLAN-Einrichtung (ab Schritt 1). Auch eine laufende Entnahmesperre ist dann gelöscht.
