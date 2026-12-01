@@ -1,0 +1,31 @@
+{
+    "configurations": [
+        {
+            "name": "ESP32",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${env:HOME}/.arduino15/packages/esp32/hardware/esp32/3.3.13/cores/esp32",
+                "${env:HOME}/.arduino15/packages/esp32/hardware/esp32/3.3.13/variants/esp32",
+                "${env:HOME}/.arduino15/packages/esp32/hardware/esp32/3.3.13/libraries/**",
+                "${env:HOME}/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/include/**",
+                "${env:HOME}/.arduino15/packages/esp32/tools/esp32-libs/3.3.13/qio_qspi/include",
+                "${env:HOME}/Arduino/libraries/**"
+            ],
+            "defines": [
+                "ARDUINO=10607",
+                "ESP32",
+                "ESP_PLATFORM",
+                "ARDUINO_ARCH_ESP32",
+                "ARDUINO_ESP32_DEV",
+                "ARDUINO_BOARD=\"ESP32_DEV\"",
+                "ARDUINO_VARIANT=\"esp32\"",
+                "F_CPU=240000000L"
+            ],
+            "compilerPath": "${env:HOME}/.arduino15/packages/esp32/tools/esp-x32/2610/bin/xtensa-esp32-elf-g++",
+            "cStandard": "gnu17",
+            "cppStandard": "gnu++20",
+            "intelliSenseMode": "linux-gcc-x86"
+        }
+    ],
+    "version": 4
+}
