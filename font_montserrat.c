@@ -1,4 +1,4 @@
-// Montserrat Medium (SIL Open Font License 1.1), embedded for LVGL TinyTTF.
+// Montserrat Medium (SIL Open Font License 1.1, see LICENSE-Montserrat-OFL.txt), embedded for LVGL TinyTTF.
 // Generated from lvgl/scripts/built_in_font/Montserrat-Medium.ttf
 #include <stddef.h>
 const size_t montserrat_medium_ttf_size = 243180;

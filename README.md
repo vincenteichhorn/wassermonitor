@@ -185,3 +185,9 @@ FQBN (in `sketch.yaml`): `esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionS
   Wasserportal uses (verified at the 2026 clock changes); they are shown in local
   time with summer time. Other APIs with local or UTC timestamps would be off.
 - Only CSV responses are parsed so far.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The embedded Montserrat font (`font_montserrat.c`)
+is licensed under the SIL Open Font License 1.1, see
+[LICENSE-Montserrat-OFL.txt](LICENSE-Montserrat-OFL.txt).
